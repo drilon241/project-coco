@@ -16,7 +16,7 @@ backend:
   # Uses GitHub as the content store.
   # Every save your partner makes = a commit to your repo.
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # ← CHANGE THIS
+  repo: drilon241/project-coco   # ← CHANGE THIS
   branch: main
 
 # Where uploaded images get stored in your repo
