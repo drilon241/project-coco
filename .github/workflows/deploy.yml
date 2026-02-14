@@ -1,20 +1,8 @@
-# =============================================================
-# .github/workflows/deploy.yml — AUTO DEPLOY
-#
-# This runs automatically on GitHub every time:
-#   • You push code changes
-#   • Your partner saves content in the CMS editor
-#
-# Result: the live site updates within ~60 seconds of any save.
-#
-# You never need to manually deploy. Ever.
-# =============================================================
-
-name: Build & Deploy to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ main ]   # Triggers on every push to main
+    branches: [ main ]
 
 permissions:
   contents: read
@@ -26,38 +14,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      # 1. Check out the repo
       - name: Checkout
         uses: actions/checkout@v4
 
-      # 2. Build the site
-      #    This runs our Node script that reads JSON/Markdown
-      #    files and bakes them into the final HTML/JS files.
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Build site
-        run: node build.js
-
-      # 3. Upload the built site as a GitHub Pages artifact
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'   # build.js outputs everything here
+          path: '.'
 
-      # 4. Deploy to GitHub Pages
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
