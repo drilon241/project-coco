@@ -1,0 +1,118 @@
+/* ============================================================
+   styles/responsive.css — RESPONSIVE / MOBILE STYLES
+   ============================================================
+   Edit this file when you need to:
+     • Fix layout issues on a specific screen size
+     • Add styles for a new device type
+     • Adjust the mobile nav
+
+   Breakpoints:
+     968px  — tablet landscape / two-column → single column
+     768px  — tablet portrait / nav stacks
+     480px  — phone / tighten spacing
+   ============================================================ */
+
+/* ── TABLET LANDSCAPE (968px and below) ─────────────────── */
+
+@media (max-width: 968px) {
+
+    /* Consultation: stacks to single column */
+    .consultation-content {
+        grid-template-columns: 1fr;
+    }
+
+    /* Packages: stacks to single column */
+    .packages {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── TABLET PORTRAIT (768px and below) ──────────────────── */
+
+@media (max-width: 768px) {
+
+    /* Hero text shrinks */
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    /* Hero buttons stack */
+    .hero-buttons {
+        flex-direction: column;
+        align-items:    center;
+    }
+
+    /* Nav stacks vertically */
+    .nav {
+        flex-direction: column;
+        gap:            var(--space-md);
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width:          100%;
+    }
+
+    .nav-link {
+        width:      100%;
+        text-align: center;
+    }
+
+    /* Feature cards: single column */
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Ideas grid: single column */
+    .ideas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Category filters: left-align for scrolling */
+    .category-filters {
+        justify-content: flex-start;
+        overflow-x:      auto;
+        flex-wrap:       nowrap;
+        padding-bottom:  var(--space-xs); /* space for scrollbar */
+    }
+
+    /* Idea card header: stack on small screens */
+    .idea-header {
+        flex-direction: column;
+    }
+}
+
+/* ── PHONE (480px and below) ────────────────────────────── */
+
+@media (max-width: 480px) {
+
+    /* Tighten large sections */
+    :root {
+        --space-xl:  2rem;
+        --space-2xl: 2.5rem;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+    }
+
+    .ideas-hero h2 {
+        font-size: 1.75rem;
+    }
+
+    .cta-content h2 {
+        font-size: 1.75rem;
+    }
+
+    .consultation-info h2 {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "packages": [
+    {
+      "name": "Initial Consultation",
+      "price": "$150",
+      "description": "1-hour session to discuss your vision",
+      "featured": false
+    },
+    {
+      "name": "Planning Package",
+      "price": "$500",
+      "description": "3 sessions + vendor coordination",
+      "featured": true
+    },
+    {
+      "name": "Full Service",
+      "price": "Custom",
+      "description": "Complete planning from start to finish",
+      "featured": false
+    }
+  ]
+}

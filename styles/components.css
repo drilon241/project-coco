@@ -1,0 +1,280 @@
+/* ============================================================
+   styles/components.css — REUSABLE UI COMPONENTS
+   ============================================================
+   Edit this file when you need to:
+     • Change button styles
+     • Update form field appearance
+     • Modify the header/nav
+     • Change idea card design
+   ============================================================ */
+
+/* ── HEADER ─────────────────────────────────────────────── */
+
+.header {
+    background-color: var(--color-white);
+    box-shadow:       0 2px 4px var(--color-shadow);
+    position:         sticky;
+    top:              0;
+    z-index:          100;
+}
+
+.nav {
+    display:         flex;
+    justify-content: space-between;
+    align-items:     center;
+    padding:         var(--space-md) 0;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size:   1.5rem;
+    font-weight: 600;
+    color:       var(--color-primary);
+}
+
+.nav-links {
+    display:     flex;
+    gap:         var(--space-sm);
+    align-items: center;
+}
+
+.nav-link {
+    background:    none;
+    border:        none;
+    color:         var(--color-text);
+    font-size:     1rem;
+    padding:       var(--space-xs) var(--space-md);
+    border-radius: var(--radius-sm);
+    cursor:        pointer;
+    font-weight:   500;
+    transition:    background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    background-color: var(--color-accent);
+    color:            var(--color-primary-dark);
+}
+
+.nav-link.active {
+    background-color: var(--color-accent);
+    color:            var(--color-primary);
+}
+
+.nav-link.cta {
+    background-color: var(--color-primary);
+    color:            var(--color-white);
+}
+
+.nav-link.cta:hover {
+    background-color: var(--color-primary-dark);
+}
+
+/* ── BUTTONS ────────────────────────────────────────────── */
+
+.btn {
+    display:       inline-block;
+    padding:       0.75rem 1.5rem;
+    border:        none;
+    border-radius: var(--radius-md);
+    font-size:     1rem;
+    font-weight:   600;
+    cursor:        pointer;
+    text-align:    center;
+    transition:    background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color:            var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    transform:        translateY(-2px);
+    box-shadow:       0 4px 12px var(--color-shadow);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color:            var(--color-primary);
+    border:           2px solid var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color:            var(--color-white);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ── FORM ELEMENTS ──────────────────────────────────────── */
+
+.form-group {
+    display:        flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight:   600;
+    margin-bottom: var(--space-xs);
+    color:         var(--color-text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding:       0.75rem;
+    border:        2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size:     1rem;
+    font-family:   var(--font-body);
+    transition:    border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline:      none;
+    border-color: var(--color-primary);
+}
+
+.form-group textarea {
+    resize:     vertical;
+    min-height: 120px;
+}
+
+.form-note {
+    font-size:  0.875rem;
+    color:      var(--color-text-muted);
+    text-align: center;
+    margin-top: var(--space-sm);
+}
+
+/* ── IDEA CARDS ─────────────────────────────────────────── */
+
+.idea-card {
+    background-color: var(--color-white);
+    padding:          var(--space-lg);
+    border-radius:    var(--radius-lg);
+    box-shadow:       0 2px 8px var(--color-shadow);
+    transition:       transform 0.2s, box-shadow 0.2s;
+}
+
+.idea-card:hover {
+    transform:  translateY(-5px);
+    box-shadow: 0 8px 24px var(--color-shadow);
+}
+
+.idea-header {
+    display:         flex;
+    justify-content: space-between;
+    align-items:     flex-start;
+    gap:             var(--space-sm);
+    margin-bottom:   var(--space-md);
+}
+
+.idea-header h3 {
+    font-size:   1.4rem;
+    color:       var(--color-text);
+    font-weight: 600;
+}
+
+.idea-cost {
+    background-color: var(--color-accent);
+    color:            var(--color-primary-dark);
+    padding:          0.25rem 0.75rem;
+    border-radius:    var(--radius-sm);
+    font-size:        0.875rem;
+    font-weight:      600;
+    white-space:      nowrap;
+}
+
+.idea-description {
+    color:         var(--color-text-muted);
+    margin-bottom: var(--space-md);
+    line-height:   1.6;
+}
+
+.idea-tips h4 {
+    font-size:     1rem;
+    color:         var(--color-text);
+    margin-bottom: var(--space-xs);
+}
+
+.idea-tips ul {
+    list-style: none;
+    padding:    0;
+}
+
+.idea-tips li {
+    position:     relative;
+    padding-left: 1.5rem;
+    color:        var(--color-text-muted);
+    margin-bottom: var(--space-xs);
+    font-size:    0.9rem;
+}
+
+.idea-tips li::before {
+    content:     "✓";
+    position:    absolute;
+    left:        0;
+    color:       var(--color-primary);
+    font-weight: bold;
+}
+
+/* ── CONSULTATION PACKAGES ──────────────────────────────── */
+
+.packages {
+    display:               grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:                   var(--space-md);
+    margin-top:            var(--space-md);
+}
+
+.package {
+    padding:       var(--space-md);
+    border:        2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    text-align:    center;
+    transition:    border-color 0.2s, transform 0.2s;
+}
+
+.package:hover {
+    border-color: var(--color-primary);
+    transform:    translateY(-3px);
+}
+
+.package.featured {
+    border-color:     var(--color-primary);
+    background-color: var(--color-accent);
+}
+
+.package h4 {
+    font-size:     1.1rem;
+    margin-bottom: var(--space-xs);
+    color:         var(--color-text);
+}
+
+.package .price {
+    font-size:     1.75rem;
+    font-weight:   700;
+    color:         var(--color-primary);
+    margin-bottom: var(--space-xs);
+}
+
+.package p:last-child {
+    font-size: 0.875rem;
+    color:     var(--color-text-muted);
+}
+
+/* ── FOOTER ─────────────────────────────────────────────── */
+
+.footer {
+    background-color: var(--color-text);
+    color:            var(--color-white);
+    padding:          var(--space-lg) 0;
+    text-align:       center;
+    margin-top:       var(--space-2xl);
+}

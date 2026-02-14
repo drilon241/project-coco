@@ -1,0 +1,117 @@
+# =============================================================
+# admin/config.yml — CMS EDITOR CONFIGURATION
+#
+# This file defines what your partner sees in the admin panel.
+# Each "collection" becomes a section in her editor.
+#
+# To add a new editable field:
+#   1. Find the right collection below
+#   2. Add a new entry under "fields:"
+#   3. Push to GitHub — it appears in her editor immediately
+#
+# Docs: https://decapcms.org/docs/configuration-options/
+# =============================================================
+
+backend:
+  # Uses GitHub as the content store.
+  # Every save your partner makes = a commit to your repo.
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # ← CHANGE THIS
+  branch: main
+
+# Where uploaded images get stored in your repo
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+# =============================================================
+# SITE SETTINGS
+# What your partner sees under "Settings" in the editor
+# Maps to: data/config.json (auto-generated from this)
+# =============================================================
+collections:
+
+  - name: settings
+    label: "⚙️ Site Settings"
+    files:
+
+      - name: general
+        label: "General Settings"
+        file: data/settings.json
+        fields:
+          - { label: "Company Name",  name: companyName,  widget: string }
+          - { label: "Tagline",       name: tagline,      widget: string }
+          - { label: "Logo Emoji",    name: logo,         widget: string }
+          - { label: "Footer Text",   name: footerText,   widget: string }
+          - { label: "Reply-to Email", name: contactEmail, widget: string }
+
+      - name: packages
+        label: "Consultation Packages"
+        file: data/packages.json
+        fields:
+          - label: Packages
+            name: packages
+            widget: list
+            fields:
+              - { label: "Package Name",  name: name,        widget: string }
+              - { label: "Price",         name: price,       widget: string,  hint: "e.g. $150 or Custom" }
+              - { label: "Description",   name: description, widget: string }
+              - { label: "Featured?",     name: featured,    widget: boolean, default: false }
+
+# =============================================================
+# WEDDING IDEAS
+# Your partner sees a list of cards she can add/edit/delete.
+# Maps to: data/ideas/ folder (one JSON file per idea)
+# =============================================================
+
+  - name: ideas
+    label: "💡 Wedding Ideas"
+    label_singular: "Idea"
+    folder: data/ideas
+    create: true       # ← she can add new ideas
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title",           name: title,         widget: string }
+      - label: "Category"
+        name: category
+        widget: select
+        options:
+          - { label: "Venue",       value: venue }
+          - { label: "Catering",    value: catering }
+          - { label: "Photography", value: photography }
+          - { label: "Flowers",     value: flowers }
+          - { label: "Music",       value: music }
+      - { label: "Description",     name: description,   widget: text }
+      - { label: "Estimated Cost",  name: estimatedCost, widget: string, hint: "e.g. $3,000 – $8,000" }
+      - label: "Pro Tips"
+        name: tips
+        widget: list
+        field: { label: Tip, name: tip, widget: string }
+      - label: "Cover Image (optional)"
+        name: image
+        widget: image
+        required: false
+
+# =============================================================
+# BLOG POSTS
+# Your partner clicks "New Post", writes, uploads a photo,
+# hits Publish. Done. No code ever.
+# Maps to: blog/ folder (one Markdown file per post)
+# =============================================================
+
+  - name: blog
+    label: "📝 Blog Posts"
+    label_singular: "Post"
+    folder: blog
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title",          name: title,       widget: string }
+      - { label: "Publish Date",   name: date,        widget: datetime }
+      - { label: "Cover Image",    name: coverImage,  widget: image,   required: false }
+      - { label: "Excerpt",        name: excerpt,     widget: text,    hint: "Short summary shown on the blog listing page" }
+      - { label: "Body",           name: body,        widget: markdown }
+      - label: "Tags"
+        name: tags
+        widget: list
+        required: false
+        field: { label: Tag, name: tag, widget: string }

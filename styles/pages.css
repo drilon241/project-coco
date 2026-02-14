@@ -1,0 +1,307 @@
+/* ============================================================
+   styles/pages.css — PAGE-SPECIFIC LAYOUTS
+   ============================================================
+   Edit this file when you need to:
+     • Change the hero section appearance
+     • Adjust the features grid layout
+     • Modify the consultation two-column layout
+     • Change section padding / spacing
+   ============================================================ */
+
+/* ── HOME: HERO ─────────────────────────────────────────── */
+
+.hero {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-white) 100%);
+    padding:    var(--space-2xl) 0;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin:    0 auto;
+}
+
+.hero-title {
+    font-family:   var(--font-heading);
+    font-size:     3rem;
+    font-weight:   400;
+    color:         var(--color-text);
+    margin-bottom: var(--space-md);
+}
+
+.hero-subtitle {
+    font-size:     1.25rem;
+    color:         var(--color-text-muted);
+    margin-bottom: var(--space-xl);
+}
+
+.hero-buttons {
+    display:         flex;
+    gap:             var(--space-md);
+    justify-content: center;
+    flex-wrap:       wrap;
+}
+
+/* ── HOME: FEATURES ─────────────────────────────────────── */
+
+.features {
+    padding:          var(--space-2xl) 0;
+    background-color: var(--color-white);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size:   2.5rem;
+    font-weight: 400;
+    text-align:  center;
+    color:       var(--color-text);
+    margin-bottom: var(--space-xl);
+}
+
+.features-grid {
+    display:               grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:                   var(--space-lg);
+    margin-top:            var(--space-xl);
+}
+
+.feature-card {
+    text-align:       center;
+    padding:          var(--space-lg);
+    border-radius:    var(--radius-lg);
+    background-color: var(--color-bg);
+    transition:       transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform:  translateY(-5px);
+    box-shadow: 0 8px 24px var(--color-shadow);
+}
+
+.feature-icon {
+    font-size:     3rem;
+    margin-bottom: var(--space-md);
+}
+
+.feature-card h3 {
+    font-size:     1.5rem;
+    margin-bottom: var(--space-sm);
+}
+
+.feature-card p {
+    color:       var(--color-text-muted);
+    line-height: 1.7;
+}
+
+/* ── HOME: QUIZ ─────────────────────────────────────────── */
+
+.quiz-section {
+    padding: var(--space-2xl) 0;
+}
+
+.quiz-card {
+    background-color: var(--color-white);
+    padding:          var(--space-xl);
+    border-radius:    var(--radius-lg);
+    max-width:        600px;
+    margin:           0 auto;
+    box-shadow:       0 4px 12px var(--color-shadow);
+}
+
+.quiz-card h2 {
+    font-family:   var(--font-heading);
+    font-size:     2rem;
+    font-weight:   400;
+    margin-bottom: var(--space-sm);
+}
+
+.quiz-card > p {
+    color:         var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+}
+
+.quiz-form {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--space-md);
+}
+
+/* ── IDEAS: HERO ────────────────────────────────────────── */
+
+.ideas-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color:      var(--color-white);
+    padding:    var(--space-xl) 0;
+    text-align: center;
+}
+
+.ideas-hero h2 {
+    font-family:   var(--font-heading);
+    font-size:     2.5rem;
+    font-weight:   400;
+    margin-bottom: var(--space-sm);
+}
+
+.ideas-hero p {
+    font-size: 1.125rem;
+}
+
+/* ── IDEAS: FILTER + GRID ───────────────────────────────── */
+
+.ideas-section {
+    padding: var(--space-xl) 0;
+}
+
+.category-filters {
+    display:         flex;
+    gap:             var(--space-sm);
+    margin-bottom:   var(--space-xl);
+    flex-wrap:       wrap;
+    justify-content: center;
+}
+
+.category-btn {
+    display:          flex;
+    align-items:      center;
+    gap:              var(--space-xs);
+    padding:          0.75rem 1.5rem;
+    border:           2px solid var(--color-border);
+    background-color: var(--color-white);
+    border-radius:    var(--radius-md);
+    cursor:           pointer;
+    font-weight:      500;
+    transition:       border-color 0.2s, background-color 0.2s;
+}
+
+.category-btn:hover {
+    border-color:     var(--color-primary);
+    background-color: var(--color-accent);
+}
+
+.category-btn.active {
+    background-color: var(--color-primary);
+    color:            var(--color-white);
+    border-color:     var(--color-primary);
+}
+
+.category-icon {
+    font-size: 1.25rem;
+}
+
+.ideas-grid {
+    display:               grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap:                   var(--space-lg);
+}
+
+.no-results {
+    text-align: center;
+    padding:    var(--space-xl);
+    color:      var(--color-text-muted);
+    font-size:  1.125rem;
+}
+
+/* ── IDEAS: CTA STRIP ───────────────────────────────────── */
+
+.cta-section {
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-white) 100%);
+    padding:    var(--space-2xl) 0;
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-family:   var(--font-heading);
+    font-size:     2.5rem;
+    font-weight:   400;
+    margin-bottom: var(--space-sm);
+}
+
+.cta-content p {
+    font-size:     1.125rem;
+    color:         var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+}
+
+/* ── CONSULTATION: TWO-COLUMN ───────────────────────────── */
+
+.consultation-section {
+    padding: var(--space-xl) 0;
+}
+
+.consultation-content {
+    display:               grid;
+    grid-template-columns: 1fr 1fr;
+    gap:                   var(--space-xl);
+    align-items:           start;
+}
+
+.consultation-info,
+.consultation-form-container {
+    background-color: var(--color-white);
+    padding:          var(--space-xl);
+    border-radius:    var(--radius-lg);
+    box-shadow:       0 4px 12px var(--color-shadow);
+}
+
+.consultation-info h2 {
+    font-family:   var(--font-heading);
+    font-size:     2rem;
+    font-weight:   400;
+    margin-bottom: var(--space-md);
+}
+
+.consultation-info .lead {
+    font-size:     1.125rem;
+    color:         var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+    line-height:   1.7;
+}
+
+.services-list,
+.pricing-info {
+    margin-bottom: var(--space-lg);
+}
+
+.services-list h3,
+.pricing-info h3 {
+    font-size:     1.25rem;
+    margin-bottom: var(--space-md);
+}
+
+.services-list ul {
+    list-style: none;
+    padding:    0;
+}
+
+.services-list li {
+    padding:     var(--space-xs) 0;
+    color:       var(--color-text-muted);
+    line-height: 1.6;
+}
+
+.consultation-form-container h3 {
+    font-size:     1.75rem;
+    margin-bottom: var(--space-lg);
+}
+
+.contact-form {
+    display:        flex;
+    flex-direction: column;
+    gap:            var(--space-md);
+}
+
+.success-message {
+    text-align: center;
+    padding:    var(--space-xl);
+}
+
+.success-message h3 {
+    color:         var(--color-success);
+    font-size:     1.75rem;
+    margin-bottom: var(--space-md);
+}
+
+.success-message p {
+    color:     var(--color-text-muted);
+    font-size: 1.125rem;
+}
